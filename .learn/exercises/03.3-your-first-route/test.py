@@ -1,4 +1,4 @@
-import toml, pytest, os, sys, tempfile, mock, re
+import pytest, os, sys, tempfile, mock, re
 from flask import Flask
 
 @pytest.fixture
