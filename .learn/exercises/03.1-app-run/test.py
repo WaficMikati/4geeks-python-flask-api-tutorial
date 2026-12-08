@@ -1,4 +1,4 @@
-import toml, pytest, os, sys, tempfile, mock, http.client, socket
+import pytest, os, sys, tempfile, mock, http.client, socket
 
 def isOpen(ip,port):
    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

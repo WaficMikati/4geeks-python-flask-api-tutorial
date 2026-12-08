@@ -7,22 +7,16 @@ RUN sudo apt-get update \
     && sudo apt-get clean \
     && sudo rm -rf /var/cache/apt/* /var/lib/apt/lists/* /tmp/*
 
-# That Gitpod install pyenv for me? no, thanks
-WORKDIR /home/gitpod/
-RUN rm .pyenv -Rf
-RUN rm .gp_pyenv.d -Rf
-RUN curl https://pyenv.run | bash
-
-
-RUN pyenv update && pyenv install 3.10.7 && pyenv global 3.10.7
-RUN pip install pipenv
-
-# remove PIP_USER environment
+# uv installs Python 3.14; the student creates the project with uv init / uv add
 USER gitpod
-RUN if ! grep -q "export PIP_USER=no" "$HOME/.bashrc"; then printf '%s\n' "export PIP_USER=no" >> "$HOME/.bashrc"; fi
+WORKDIR /home/gitpod/
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH="/home/gitpod/.local/bin:$PATH"
+RUN uv python install 3.14
 RUN echo "" >> $HOME/.bashrc
 RUN echo "unset DATABASE_URL" >> $HOME/.bashrc
 RUN echo "export DATABASE_URL" >> $HOME/.bashrc
 
-RUN pip3 install pytest==6.2.5 mock pytest-testdox toml
+# grading tools, kept outside the student project; same Python as the project
+RUN uv tool install --python 3.14 pytest --with pytest-testdox --with mock
 RUN npm i @learnpack/learnpack@2.1.39 -g && learnpack plugins:install @learnpack/python@1.0.3

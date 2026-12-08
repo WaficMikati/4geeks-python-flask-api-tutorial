@@ -1,21 +1,36 @@
-# `02` Initialize Pipenv
+# `02` Initialize your project with uv
 
 It is possible to have several Python projects with different versions of Python, that's why you need to specify which Python version you want to use for every project during setup.
 
-In this case, we don't care which version of Python we use as long as it's more than `3.0`.
+In this case, we are going to use Python `3.14`.
 
 Every Python project should be wrapped in a "virtual environment" to ensure that each of them have their own Python version, modules and libraries. Make sure nothing gets installed globally in your computer, only install inside the specified environment under the `.venv` folder.
 
 ## 📝 Instructions:
 
-1. Run the following command to create a new virtual environment with Python 3 on it:
+1. Run the following command to turn this folder into a Python project that uses Python 3.14:
 
 ```bash
-$ pipenv install --python 3
+$ uv init --bare --python 3.14 --pin-python
 ```
 
-You should see a **PipFile** on the root of your project and it should have a **[requires]** inside of it for Python version 3+: similar to this one (but maybe with a different Python 3 version).
+What each part does:
 
-![Pipfile preview](../../assets/pipfile.png?raw=true)
+- `uv init` creates a **pyproject.toml** file, where your project's settings and dependencies are listed.
+- `--bare` creates only that file, without any example code.
+- `--python 3.14` sets the minimum Python version for the project.
+- `--pin-python` writes a **.python-version** file, so everyone working on the project uses the same Python version.
+
+You should see a **pyproject.toml** on the root of your project, similar to this one (the `name` may be different):
+
+```toml
+[project]
+name = "python-flask-api-tutorial"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+```
+
+> The `.venv` folder doesn't exist yet: uv creates it the first time you install a package, in the next step.
 
 Follow the steps and click `next →` to continue.

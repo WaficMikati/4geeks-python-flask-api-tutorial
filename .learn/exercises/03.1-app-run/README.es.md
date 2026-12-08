@@ -20,11 +20,22 @@ if __name__ == '__main__':
 Ejecuta tu nuevo servidor abriendo un **nuevo terminal aparte** y escribe el siguiente comando:
 
 ```bash
-$ pipenv run python src/app.py
+$ uv run python src/app.py
 ```
 
 > Abre una nueva terminal para ejecutar este comando.
 
-![Running Terminal](../../assets/running-flask-app.gif?raw=true)
+Deberías ver algo similar a esto:
 
-La forma en que funciona este comando es utilizando nuestro comando combinado `pipenv` para iniciar nuestro entorno virtual y ejecutarlo usando Python. Nuestro archivo objetivo para iniciar nuestro servidor para futuras solicitudes es `src/app.py`.
+```text
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:3245
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+```
+
+La forma en que funciona este comando es que `uv run` ejecuta Python dentro del entorno virtual de nuestro proyecto (la carpeta `.venv`), donde está instalado Flask. Nuestro archivo objetivo para iniciar nuestro servidor para futuras solicitudes es `src/app.py`.
